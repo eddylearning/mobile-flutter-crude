@@ -41,48 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyC29tQ7PRpPUukw1qEA1R_SJ05-CkXRIfs',
-    appId: '1:367370513462:web:ccd98674c5a39e6c163c97',
-    messagingSenderId: '367370513462',
-    projectId: 'crud-app-a1228',
-    authDomain: 'crud-app-a1228.firebaseapp.com',
-    storageBucket: 'crud-app-a1228.firebasestorage.app',
-    measurementId: 'G-RHM43XE4NW',
+    apiKey: 'AIzaSyD3LgPkvfcSD2rzeccFzpWVbAHAmAJ7C1o',
+    appId: '1:465172157426:web:8cabf8f234d211683d916b',
+    messagingSenderId: '465172157426',
+    projectId: 'crud-7d925',
+    authDomain: 'crud-7d925.firebaseapp.com',
+    storageBucket: 'crud-7d925.firebasestorage.app',
+    measurementId: 'G-EWQLMKDYGX',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAtfsZE_Rvd0Ch9rYjGsps1RlWHjGQlhKU',
-    appId: '1:367370513462:android:e4e8df5b8aa6d979163c97',
-    messagingSenderId: '367370513462',
-    projectId: 'crud-app-a1228',
-    storageBucket: 'crud-app-a1228.firebasestorage.app',
+    apiKey: 'AIzaSyCaAkyuS_VeoG_pI21DTNDQKvf2UsYC_YY',
+    appId: '1:465172157426:android:ca5f7293664949383d916b',
+    messagingSenderId: '465172157426',
+    projectId: 'crud-7d925',
+    storageBucket: 'crud-7d925.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBxsP0_cZW3GZyuFh1pdRBDyiIIx6ijNXs',
-    appId: '1:367370513462:ios:3de6db6cd981ea8c163c97',
-    messagingSenderId: '367370513462',
-    projectId: 'crud-app-a1228',
-    storageBucket: 'crud-app-a1228.firebasestorage.app',
+    apiKey: 'AIzaSyCMbIuMs3QK_nOs865d_mpddNwLVEzCq04',
+    appId: '1:465172157426:ios:517d168eefc060c13d916b',
+    messagingSenderId: '465172157426',
+    projectId: 'crud-7d925',
+    storageBucket: 'crud-7d925.firebasestorage.app',
     iosBundleId: 'com.example.crudApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBxsP0_cZW3GZyuFh1pdRBDyiIIx6ijNXs',
-    appId: '1:367370513462:ios:3de6db6cd981ea8c163c97',
-    messagingSenderId: '367370513462',
-    projectId: 'crud-app-a1228',
-    storageBucket: 'crud-app-a1228.firebasestorage.app',
+    apiKey: 'AIzaSyCMbIuMs3QK_nOs865d_mpddNwLVEzCq04',
+    appId: '1:465172157426:ios:517d168eefc060c13d916b',
+    messagingSenderId: '465172157426',
+    projectId: 'crud-7d925',
+    storageBucket: 'crud-7d925.firebasestorage.app',
     iosBundleId: 'com.example.crudApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyC29tQ7PRpPUukw1qEA1R_SJ05-CkXRIfs',
-    appId: '1:367370513462:web:661f3b81b0be4303163c97',
-    messagingSenderId: '367370513462',
-    projectId: 'crud-app-a1228',
-    authDomain: 'crud-app-a1228.firebaseapp.com',
-    storageBucket: 'crud-app-a1228.firebasestorage.app',
-    measurementId: 'G-V0Z3CCWZZ1',
+    apiKey: 'AIzaSyD3LgPkvfcSD2rzeccFzpWVbAHAmAJ7C1o',
+    appId: '1:465172157426:web:f1b7ae62b2df7a713d916b',
+    messagingSenderId: '465172157426',
+    projectId: 'crud-7d925',
+    authDomain: 'crud-7d925.firebaseapp.com',
+    storageBucket: 'crud-7d925.firebasestorage.app',
+    measurementId: 'G-HJ7ZLTPEKM',
   );
+
 }

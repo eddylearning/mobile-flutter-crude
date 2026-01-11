@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/user_model.dart';
+import '../utils/toast_helper.dart';
+import '../utils/snackbar_helper.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,10 +27,16 @@ class _HomeScreenState extends State<HomeScreen> {
   // ================= ADD =================
   void addStudent() {
     showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
       builder: (context) {
         return Padding(
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 20,
+            bottom: MediaQuery.of(context).viewInsets.bottom + 20,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -38,6 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               TextField(
                 controller: _ageController,
+                keyboardType: TextInputType.number,
                 decoration: const InputDecoration(labelText: 'Age'),
               ),
               TextField(
@@ -49,22 +58,37 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   ElevatedButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () {
+                      ToastHelper.showError('Add cancelled');
+                      Navigator.pop(context);
+                    },
                     child: const Text('Cancel'),
                   ),
                   ElevatedButton(
                     onPressed: () async {
-                      await FirebaseFirestore.instance.collection('ist').add({
-                        'name': _nameController.text,
-                        'age': _ageController.text,
-                        'dob': _dobController.text,
-                      });
+                      if (_nameController.text.isEmpty ||
+                          _ageController.text.isEmpty ||
+                          _dobController.text.isEmpty) {
+                        ToastHelper.showError('Please fill all fields');
+                        return;
+                      }
 
-                      _nameController.clear();
-                      _ageController.clear();
-                      _dobController.clear();
+                      try {
+                        await FirebaseFirestore.instance.collection('ist').add({
+                          'name': _nameController.text,
+                          'age': _ageController.text,
+                          'dob': _dobController.text,
+                        });
 
-                      Navigator.pop(context);
+                        _nameController.clear();
+                        _ageController.clear();
+                        _dobController.clear();
+
+                        ToastHelper.showSuccess('Student added successfully');
+                        Navigator.pop(context);
+                      } catch (e) {
+                        ToastHelper.showError('Failed to add: $e');
+                      }
                     },
                     child: const Text('Save'),
                   ),
@@ -79,24 +103,27 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // ================= UPDATE =================
   void updateStudent(String docId, String name, String age, String dob) async {
-    await FirebaseFirestore.instance.collection('ist').doc(docId).update({
-      'name': name,
-      'age': age,
-      'dob': dob,
-    });
+    try {
+      await FirebaseFirestore.instance.collection('ist').doc(docId).update({
+        'name': name,
+        'age': age,
+        'dob': dob,
+      });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Updated successfully')),
-    );
+      SnackBarHelper.show(context, 'Updated successfully', color: Colors.green);
+    } catch (e) {
+      SnackBarHelper.show(context, 'Failed to update: $e', color: Colors.red);
+    }
   }
 
   // ================= DELETE =================
   void deleteStudent(String docId) async {
-    await FirebaseFirestore.instance.collection('ist').doc(docId).delete();
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Deleted successfully')),
-    );
+    try {
+      await FirebaseFirestore.instance.collection('ist').doc(docId).delete();
+      ToastHelper.showError('Student deleted');
+    } catch (e) {
+      ToastHelper.showError('Failed to delete: $e');
+    }
   }
 
   // ================= UI =================
@@ -153,10 +180,18 @@ class _HomeScreenState extends State<HomeScreen> {
                               TextEditingController(text: user.dob);
 
                           showModalBottomSheet(
+                            isScrollControlled: true,
                             context: context,
                             builder: (context) {
                               return Padding(
-                                padding: const EdgeInsets.all(20),
+                                padding: EdgeInsets.only(
+                                  left: 20,
+                                  right: 20,
+                                  top: 20,
+                                  bottom:
+                                      MediaQuery.of(context).viewInsets.bottom +
+                                          20,
+                                ),
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -167,6 +202,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     TextField(
                                       controller: ageCtrl,
+                                      keyboardType: TextInputType.number,
                                       decoration: const InputDecoration(
                                           labelText: 'Age'),
                                     ),
@@ -176,17 +212,43 @@ class _HomeScreenState extends State<HomeScreen> {
                                           labelText: 'DOB'),
                                     ),
                                     const SizedBox(height: 20),
-                                    ElevatedButton(
-                                      onPressed: () {
-                                        updateStudent(
-                                          user.docId,
-                                          nameCtrl.text,
-                                          ageCtrl.text,
-                                          dobCtrl.text,
-                                        );
-                                        Navigator.pop(context);
-                                      },
-                                      child: const Text('Update'),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        ElevatedButton(
+                                          onPressed: () {
+                                            ToastHelper.showError(
+                                                'Edit cancelled');
+                                            Navigator.pop(context);
+                                          },
+                                          child: const Text('Cancel'),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () {
+                                            if (nameCtrl.text.isEmpty ||
+                                                ageCtrl.text.isEmpty ||
+                                                dobCtrl.text.isEmpty) {
+                                              ToastHelper.showError(
+                                                  'Please fill all fields');
+                                              return;
+                                            }
+
+                                            updateStudent(
+                                              user.docId,
+                                              nameCtrl.text,
+                                              ageCtrl.text,
+                                              dobCtrl.text,
+                                            );
+
+                                            nameCtrl.dispose();
+                                            ageCtrl.dispose();
+                                            dobCtrl.dispose();
+                                            Navigator.pop(context);
+                                          },
+                                          child: const Text('Update'),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
